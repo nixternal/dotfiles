@@ -12,7 +12,8 @@ ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 source "${ZINIT_HOME}/zinit.zsh"
 
 #-- Powerlevel10k
-zinit ice depth=1; zinit light romkatv/powerlevel10k
+#zinit ice depth=1; zinit light romkatv/powerlevel10k
+zinit ice depth=1; zinit light zmoffitt/powerlevel10k
 
 #-- Catppuccin Mocha Theme for zsh-syntax-highlighting
 source "${ZDOTDIR}/catppuccin_mocha-zsh-syntax-highlighting.zsh"

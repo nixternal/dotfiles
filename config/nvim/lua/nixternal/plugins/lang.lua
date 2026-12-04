@@ -90,7 +90,7 @@ return {
 
           -- Execute a code action, usually your cursor needs to be on top of
           -- an error or a suggestion from your LSP for this to activate.
-          map("<eader>ca", vim.lsp.buf.code_action, "[C]ode [A]ction", { "n", "x" })
+          map("<leader>ca", vim.lsp.buf.code_action, "[C]ode [A]ction", { "n", "x" })
 
           -- WARN: This is not Goto Definition, this is Goto Declaration.
           map("gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
@@ -101,8 +101,8 @@ return {
           --
           -- When you move your cursor, the highlights will be cleared (the 2nd
           -- autocmd).
-          local client = vim.lsp.get_client_by_id(event.data_client_id)
-          if client and client.supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight) then
+          local client = vim.lsp.get_client_by_id(event.data.client_id)
+          if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight, event.buf) then
             local highlight_augroup = vim.api.nvim_create_augroup("kickstart-lsp-highlight", { clear = false })
             vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
               buffer = event.buf,
@@ -129,7 +129,7 @@ return {
           -- code, if the LSP you are using supports them.
           --
           -- This may be unwanted, since they displace some of your code
-          if client and client.supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint) then
+          if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf) then
             map("<leader>th", function()
               vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }))
             end, "[T]oggle Inlay [H]ints")
@@ -187,6 +187,10 @@ return {
         --   },
         -- },
         html = {},
+        jinja_lsp = {
+          filetypes = { "jinja", "jinja2", "html.jinja", "htmldjango" },
+          workspace_required = false,
+        },
         jsonls = {},
         lua_ls = {
           settings = {
@@ -230,6 +234,7 @@ return {
       local ensure_installed = vim.tbl_keys(servers or {})
       vim.list_extend(ensure_installed, {
         "clang-format", -- C/C++/Java/JS/JSON/Obj-C/Protobuf/C# formatter
+        "djlint", -- Jinja2 / Django HTML template linter & formatter
         "eslint_d", -- Javascript
         "luacheck", -- Lua linting & static analysis
         "prettier", -- Opinionated code formatter (Web stuff)
@@ -241,18 +246,24 @@ return {
       })
       require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 
+      for server_name, server_opts in pairs(servers) do
+        server_opts.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server_opts.capabilities or {})
+        vim.lsp.config(server_name, server_opts)
+      end
+
+      vim.lsp.config("djlint", {
+        cmd = { "djlint", "--lsp" },
+        filetypes = { "htmldjango", "jinja", "html.jinja" },
+        capabilities = capabilities,
+      })
+      vim.lsp.enable("djlint")
+
       require("mason-lspconfig").setup({
-        automatic_installation = true,
-        handlers = {
-          function(server_name)
-            local server = servers[server_name] or {}
-            server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
-            require("lspconfig")[server_name].setup(server)
-          end,
-        },
+        automatic_enable = true,
         ensure_installed = {
           "arduino_language_server",
           "clangd",
+          "jinja_lsp",
         },
       })
     end,

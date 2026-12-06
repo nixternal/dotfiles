@@ -36,6 +36,8 @@ zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-history-substring-search
 #   -- Lazy load commands and speed up start time of zsh
 zinit light qoomon/zsh-lazyload
+#   -- Minimal zsh completion plugin for Claude Code CLI
+zinit light wbingli/zsh-claudecode-completion
 
 #-- OH MY ZSH: Zinit snippets
 #   -- set HIST_STAMPS before loading history.zsh

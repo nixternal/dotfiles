@@ -1,0 +1,109 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+palette = "p10k"
+add_newline = false
+
+format = """
+$os$username$hostname$directory$git_branch$git_status\
+[ ](bg:pill)[\ue0b4](fg:pill)$fill[\ue0b6](fg:pill)\
+$cmd_duration$jobs$direnv$python$conda$nodejs$container$nix_shell$time\
+$line_break$character"""
+
+[palettes.p10k]
+pill = "#444444"    # 238
+sep = "#949494"     # 246
+os = "#eeeeee"      # 255
+dir = "#00afff"     # 39 (anchor)
+green = "#5fd700"   # 76
+yellow = "#d7af00"  # 178
+blue = "#00afff"    # 39
+red = "#ff0000"     # 196
+grey = "#a8a8a8"    # 248
+olive = "#5faf00"   # 70
+teal = "#00afaf"    # 37
+slate = "#5f8787"   # 66
+context = "#d7af87" # 180
+nix = "#5fafd7"     # 74
+
+[fill]
+symbol = " "
+
+[profiles]
+transient = "$character "
+
+# ---------- left ----------
+[os]
+disabled = false
+format = "[ $symbol](fg:os bg:pill)"
+[os.symbols]
+Fedora = "\uf30a "
+Ubuntu = "\uf31b "
+Linux = "\uf17c "
+
+[username]
+format = "[ $user](fg:context bg:pill)"
+[hostname]
+format = "[@$hostname](fg:context bg:pill)"
+
+[directory]
+truncation_length = 1
+fish_style_pwd_dir_length = 1
+truncation_symbol = ""
+read_only = " \uf023"
+read_only_style = "bold fg:red bg:pill"
+format = "[ \ue0b5](fg:sep bg:pill)[ $path](bold fg:dir bg:pill)[$read_only]($read_only_style)"
+
+[git_branch]
+truncation_length = 32
+truncation_symbol = "…"
+format = "[ \ue0b5](fg:sep bg:pill)[ \uf126 $branch](fg:green bg:pill)"
+
+[git_status]
+format = "([ $all_status$ahead_behind](fg:yellow bg:pill))"
+ahead = "[⇡$count](fg:green bg:pill)"
+behind = "[⇣$count](fg:green bg:pill)"
+diverged = "[⇣${behind_count}⇡${ahead_count}](fg:green bg:pill)"
+staged = "[+$count](fg:yellow bg:pill)"
+modified = "[!$count](fg:yellow bg:pill)"
+untracked = "[?$count](fg:blue bg:pill)"
+conflicted = "[~$count](fg:red bg:pill)"
+stashed = "[*$count](fg:green bg:pill)"
+
+[character]
+success_symbol = "[❯](fg:green)"
+error_symbol = "[❯](fg:red)"
+vimcmd_symbol = "[❮](fg:green)"
+
+# ---------- right (icon after content) ----------
+[cmd_duration]
+min_time = 3000
+format = "[ $duration \uf252 ](fg:grey bg:pill)[\ue0b7](fg:sep bg:pill)"
+
+[jobs]
+number_threshold = 999
+symbol = "\uf013"
+format = "[ $symbol ](fg:teal bg:pill)[\ue0b7](fg:sep bg:pill)"
+
+[direnv]
+disabled = false
+format = "[ direnv ](fg:yellow bg:pill)[\ue0b7](fg:sep bg:pill)"
+
+[python]
+format = "([ $virtualenv \ue606 ](fg:teal bg:pill)[\ue0b7](fg:sep bg:pill))"
+
+[conda]
+format = "[ $environment \ue606 ](fg:teal bg:pill)[\ue0b7](fg:sep bg:pill)"
+
+[nodejs]
+format = "[ $version \ue718 ](fg:olive bg:pill)[\ue0b7](fg:sep bg:pill)"
+
+[container]
+format = "[ $name ](fg:yellow bg:pill)[\ue0b7](fg:sep bg:pill)"
+
+[nix_shell]
+format = "[ $state \uf313 ](fg:nix bg:pill)[\ue0b7](fg:sep bg:pill)"
+
+[time]
+disabled = false
+time_format = "%H:%M:%S"
+format = "[ $time ](fg:slate bg:pill)"

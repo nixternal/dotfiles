@@ -6,6 +6,14 @@ config/zsh/.zprofile
 config/zsh/.zsh_history
 config/zsh/.zcompdump
 config/zsh/completions/*
+NEW/config/tmux/plugins
+NEW/config/nvim/lazy-lock.json
+NEW/config/nvim/spell/*
+NEW/config/nvim/typos.toml
+NEW/config/zsh/.zprofile
+NEW/config/zsh/.zsh_history
+NEW/config/zsh/.zcompdump
+NEW/config/zsh/completions/*
 privdotfiles/
 vim/bundle
 vim/dict

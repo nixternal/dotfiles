@@ -40,6 +40,21 @@ return {
         bashls = {},
         clangd = {},
         cssls = {},
+        harper_ls = {
+          filetypes = {
+            "c",
+            "cpp",
+            "gitcommit",
+            "javascript",
+            "lua",
+            "markdown",
+            "python",
+            "rust",
+            "sh",
+            "text",
+            "typescript",
+          },
+        },
         html = {},
         jinja_lsp = {
           filetypes = { "jinja", "jinja2", "html.jinja", "htmldjango" },
@@ -52,6 +67,11 @@ return {
         rust_analyzer = {},
         taplo = {},
         ts_ls = {},
+        typos_lsp = {
+          init_options = {
+            diagnosticSeverity = "Hint",
+          },
+        },
         yamlls = {},
       }
 
@@ -101,8 +121,8 @@ return {
           map("gd", vim.lsp.buf.definition, "Go to definition")
           map("gD", vim.lsp.buf.declaration, "Go to declaration")
           map("<leader>ca", vim.lsp.buf.code_action, "Code action", { "n", "x" })
-          map("<leader>fs", "<cmd>FzfLua lsp_document_symbols<CR>", "Document symbols")
-          map("<leader>fd", "<cmd>FzfLua diagnostics_document<CR>", "Diagnostics")
+          map("<leader>fs", "<cmd>FzfLua lsp_document_symbols<CR>", "Document [S]ymbols")
+          map("<leader>fd", "<cmd>FzfLua diagnostics_document<CR>", "[D]iagnostics")
           map("<leader>uh", function()
             vim.lsp.inlay_hint.enable(
               not vim.lsp.inlay_hint.is_enabled({ bufnr = ev.buf }),

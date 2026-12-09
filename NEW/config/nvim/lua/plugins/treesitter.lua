@@ -9,10 +9,29 @@ return {
       ts.setup()
 
       local parsers = {
-        "bash", "c", "cpp", "css", "diff", "dockerfile", "html", "javascript",
-        "json", "lua", "luadoc", "markdown", "markdown_inline", "python",
-        "query", "regex", "rust", "toml", "tsx", "typescript", "vim",
-        "vimdoc", "yaml",
+        "bash",
+        "c",
+        "cpp",
+        "css",
+        "diff",
+        "dockerfile",
+        "html",
+        "javascript",
+        "json",
+        "lua",
+        "luadoc",
+        "markdown",
+        "markdown_inline",
+        "python",
+        "query",
+        "regex",
+        "rust",
+        "toml",
+        "tsx",
+        "typescript",
+        "vim",
+        "vimdoc",
+        "yaml",
       }
       ts.install(parsers)
 

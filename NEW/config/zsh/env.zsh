@@ -1,4 +1,7 @@
 typeset -U path PATH                 # de-duplicate PATH
+
+. "$HOME/.cargo/env"
+
 path=(
   $HOME/.local/bin
   $HOME/go/bin
